@@ -18,36 +18,66 @@ func main() {
 
 	input := args[1]
 
-	if input == ""{
+	if input == "" {
 		return
-	}
-	content, err := os.ReadFile("thinkertoy.txt")
-
-	if err != nil {
-		fmt.Println("Error reading file!")
 	}
 
 	input = strings.ReplaceAll(input, "\\n", "\n")
-	
-	modifiedContent := strings.ReplaceAll(string(content), "\r\n", "\n")
- 
-	contentLines := strings.Split(string(modifiedContent), "\n")
+	if isOnlyNewLine(input) {
+		for range input {
+			fmt.Println()
+		}
+		return
+	}
 
 	words := strings.Split(input, "\n")
 
+	contentLines := loadBanner("shadow")
+
+	drawAscii(words, contentLines)
+
+}
+
+func isOnlyNewLine(input string) bool {
+	for _, ch := range input {
+		if ch != '\n' {
+			return false
+		}
+	}
+
+	return true
+}
+
+func loadBanner(style string) []string {
+	fileName := fmt.Sprintf("%s.%s", style, "txt")
+
+	content, err := os.ReadFile(fileName)
+
+	if err != nil {
+		fmt.Printf("Error: Error reading file %v\n", err)
+		os.Exit(1)
+	}
+
+	modifiedContent := strings.ReplaceAll(string(content), "\r\n", "\n")
+
+	contentLines := strings.Split(modifiedContent, "\n")
+
+	return contentLines
+}
+
+func drawAscii(words []string, contentLines []string) {
 	for _, word := range words {
 		if word == "" {
-			fmt.Print()
+			fmt.Println()
 			continue
 		}
 		for row := 0; row < 8; row++ {
 			for _, char := range word {
-				start := (int(char) - 32) * 9
+				start := 1 + (int(char)-32)*9
 				fmt.Print(contentLines[start+row])
 			}
 			fmt.Println()
 		}
-		
-	}
 
+	}
 }
