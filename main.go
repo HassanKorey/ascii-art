@@ -21,15 +21,17 @@ func main() {
 	if input == ""{
 		return
 	}
-	content, err := os.ReadFile("standard.txt")
+	content, err := os.ReadFile("thinkertoy.txt")
 
 	if err != nil {
 		fmt.Println("Error reading file!")
 	}
 
 	input = strings.ReplaceAll(input, "\\n", "\n")
-	fmt.Println(input)
-	contentLines := strings.Split(string(content), "\n")
+	
+	modifiedContent := strings.ReplaceAll(string(content), "\r\n", "\n")
+ 
+	contentLines := strings.Split(string(modifiedContent), "\n")
 
 	words := strings.Split(input, "\n")
 
