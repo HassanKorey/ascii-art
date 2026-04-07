@@ -35,19 +35,19 @@ func main() {
 		return
 	}
 
-	
-	// Splits input into a slice based on newline 
+	// Splits input into a slice based on newline
 	words := strings.Split(input, "\n")
 
 	// grabs banner file
-	contentLines := loadBanner("standard")
+	contentLines := LoadBanner("standard")
 
 	// Draws the input according the banner file style
-	drawAscii(words, contentLines)
+	output := DrawAscii(words, contentLines)
+	fmt.Print(output)
 
 }
 
-	// isOnlyNewLine function checks if the input contains only a newline or not.
+// isOnlyNewLine function checks if the input contains only a newline or not.
 func isOnlyNewLine(input string) bool {
 	for _, ch := range input {
 		if ch != '\n' {
@@ -58,8 +58,8 @@ func isOnlyNewLine(input string) bool {
 	return true
 }
 
-	// reads the banner file and gets it ready
-func loadBanner(style string) []string {
+// reads the banner file and gets it ready
+func LoadBanner(style string) []string {
 	fileName := fmt.Sprintf("%s.%s", style, "txt")
 
 	content, err := os.ReadFile(fileName)
@@ -76,21 +76,23 @@ func loadBanner(style string) []string {
 	return contentLines
 }
 
-	// drawAscii function draws the input according the banner file style
-func drawAscii(words []string, contentLines []string) {
+// drawAscii function draws the input according the banner file style
+func DrawAscii(words []string, contentLines []string) string {
+	output := ""
+
 	for _, word := range words {
 		if word == "" {
-			fmt.Println()
+			output += "\n"
 			continue
 		}
 		for row := 0; row < 8; row++ {
 			for _, char := range word {
 				start := 1 + (int(char)-32)*9
-				fmt.Print(contentLines[start+row])
+				output += contentLines[start+row]
 			}
-			fmt.Println()
+			output += "\n"
 		}
 
 	}
-
+	return output
 }
