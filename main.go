@@ -15,7 +15,6 @@ func main() {
 		fmt.Println("Usage: go run . <text-to-draw>")
 		return
 	}
-
 	// Takes the second argument as an input
 	input := args[1]
 
@@ -42,6 +41,7 @@ func main() {
 	contentLines := LoadBanner("standard")
 
 	// Draws the input according the banner file style
+	//  and stores it in the output variable
 	output := DrawAscii(words, contentLines)
 	fmt.Print(output)
 
@@ -76,7 +76,7 @@ func LoadBanner(style string) []string {
 	return contentLines
 }
 
-// drawAscii function draws the input according the banner file style
+// DrawAscii function draws the input according to the banner file style
 func DrawAscii(words []string, contentLines []string) string {
 	output := ""
 
