@@ -16,13 +16,18 @@ func main() {
 		return
 	}
 
+	// Takes the second argument as an input
 	input := args[1]
 
+	// Ensures an empty input stops the program and returns nothing
 	if input == "" {
 		return
 	}
 
+	// Replaces all <\n> character in the input with an actual newline
 	input = strings.ReplaceAll(input, "\\n", "\n")
+
+	// A condition that handles only an input of only a newline character
 	if isOnlyNewLine(input) {
 		for range input {
 			fmt.Println()
@@ -30,14 +35,19 @@ func main() {
 		return
 	}
 
+	
+	// Splits input into a slice based on newline 
 	words := strings.Split(input, "\n")
 
-	contentLines := loadBanner("shadow")
+	// grabs banner file
+	contentLines := loadBanner("standard")
 
+	// Draws the input according the banner file style
 	drawAscii(words, contentLines)
 
 }
 
+	// isOnlyNewLine function checks if the input contains only a newline or not.
 func isOnlyNewLine(input string) bool {
 	for _, ch := range input {
 		if ch != '\n' {
@@ -48,6 +58,7 @@ func isOnlyNewLine(input string) bool {
 	return true
 }
 
+	// reads the banner file and gets it ready
 func loadBanner(style string) []string {
 	fileName := fmt.Sprintf("%s.%s", style, "txt")
 
@@ -65,6 +76,7 @@ func loadBanner(style string) []string {
 	return contentLines
 }
 
+	// drawAscii function draws the input according the banner file style
 func drawAscii(words []string, contentLines []string) {
 	for _, word := range words {
 		if word == "" {
@@ -80,4 +92,5 @@ func drawAscii(words []string, contentLines []string) {
 		}
 
 	}
+
 }
