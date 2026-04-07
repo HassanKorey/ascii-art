@@ -32,9 +32,10 @@ func main() {
 
 	words := strings.Split(input, "\n")
 
-	contentLines := loadBanner("shadow")
+	contentLines := LoadBanner("standard")
 
-	drawAscii(words, contentLines)
+	output := DrawAscii(words, contentLines)
+	fmt.Print(output)
 
 }
 
@@ -48,7 +49,7 @@ func isOnlyNewLine(input string) bool {
 	return true
 }
 
-func loadBanner(style string) []string {
+func LoadBanner(style string) []string {
 	fileName := fmt.Sprintf("%s.%s", style, "txt")
 
 	content, err := os.ReadFile(fileName)
@@ -65,19 +66,22 @@ func loadBanner(style string) []string {
 	return contentLines
 }
 
-func drawAscii(words []string, contentLines []string) {
+func DrawAscii(words []string, contentLines []string) string {
+	output := ""
+
 	for _, word := range words {
 		if word == "" {
-			fmt.Println()
+			output += "\n"
 			continue
 		}
 		for row := 0; row < 8; row++ {
 			for _, char := range word {
 				start := 1 + (int(char)-32)*9
-				fmt.Print(contentLines[start+row])
+				output += contentLines[start+row]
 			}
-			fmt.Println()
+			output += "\n"
 		}
 
 	}
+	return output
 }
