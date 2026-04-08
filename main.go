@@ -40,7 +40,6 @@ func main() {
 	// Split on newline because \n in input signals a new ASCII art row.
 	words := strings.Split(input, "\n")
 
-	
 	contentLines := LoadBanner("standard")
 	output := DrawAscii(words, contentLines)
 	fmt.Print(output)
