@@ -80,5 +80,5 @@ Output
 ## Limitations
 
 - The programme's output is not responsive.
-- The user cannot a prefered style to use.
+- Choosing of preferred style is only done programatically
 
