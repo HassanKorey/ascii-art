@@ -7,7 +7,6 @@ import (
 )
 
 func main() {
-
 	args := os.Args
 	// To ensure users provides just two arguments.
 	if len(args) != 2 {
@@ -16,7 +15,7 @@ func main() {
 		return
 	}
 	// Making sure the program takes the second argument as input
-	
+
 	input := args[1]
 
 	// Empty string input must exit early, otherwise the banner drawing
@@ -25,8 +24,8 @@ func main() {
 		return
 	}
 
-	// This ensures that when \n is added to the 
-	// input, it transforms it to an actual new line
+	// This ensures that when \n is added to the
+	// input, it tranreturn sforms it to an actual new line
 	input = strings.ReplaceAll(input, "\\n", "\n")
 
 	// Handles only an input of only a newline character
@@ -40,6 +39,7 @@ func main() {
 	// Split on newline because \n in input signals a new ASCII art row.
 	words := strings.Split(input, "\n")
 
+	fmt.Println(words)
 	contentLines := LoadBanner("standard")
 	output := DrawAscii(words, contentLines)
 	fmt.Print(output)
@@ -57,7 +57,7 @@ func isOnlyNewLine(input string) bool {
 	return true
 }
 
-// LoadBanner reads the banner file and returns a slice containing its lines
+// LoadBanner reads the banner file and returns a slice containing its lines.
 func LoadBanner(style string) []string {
 	// The function accept only the style, extension should be added
 	// to make it a complete filename
@@ -70,7 +70,7 @@ func LoadBanner(style string) []string {
 		os.Exit(1)
 	}
 
-	// To accomodate for the \r in window-based files 
+	// To accomodate for the \r in window-based files
 	modifiedContent := strings.ReplaceAll(string(content), "\r\n", "\n")
 
 	contentLines := strings.Split(modifiedContent, "\n")
@@ -92,16 +92,20 @@ func DrawAscii(words []string, contentLines []string) string {
 
 		for row := 0; row < 8; row++ {
 			for _, char := range word {
+
 				// int(char)-32 gives the character offset from the first character(space)
-				// 9 is multiplied because there are 8 lines of char + the newline 
+				// 9 is multiplied because there are 8 lines of char + the newline
 				// 1 is added because the first char(space) of the file doesn't start at line 1.
 				start := 1 + (int(char)-32)*9
-				
-				output += contentLines[start+row] 
-			}
-			output += "\n" // To ensure vertical alignment of lines 
-		}
 
+				output += contentLines[start+row]
+
+				
+			}
+				output += "\n" // To ensure horizontal alignment of lines
+		}
+			
 	}
+
 	return output
 }

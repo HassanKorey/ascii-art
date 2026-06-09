@@ -82,3 +82,9 @@ Output
 - The programme's output is not responsive.
 - Choosing of preferred style is only done programatically
 
+
+                                                                                        
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                                
